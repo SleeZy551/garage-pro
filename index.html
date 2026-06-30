@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Garage Pro Punta Arenas: cotiza repuestos y servicios, registra clientes y consulta divisas para restauración de autos clásicos." />
+    <title>Garage Pro - Gestión de Restauraciones</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%A7%3C/text%3E%3C/svg%3E" />
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="myPage">
+      <!-- Navegación -->
+      <nav class="navbar navbar-default navbar-fixed-top">
+        <div class="container-fluid">
+          <div class="navbar-header">
+            <a class="navbar-brand" href="#myPage">GARAGE PRO</a>
+          </div>
+          <div class="collapse navbar-collapse" id="myNavbar">
+            <ul class="nav navbar-nav navbar-right">
+              <li><a href="#myPage">INICIO</a></li>
+              <li><a href="#nosotros">QUIÉNES SOMOS</a></li>
+              <li><a href="#ventas">TIENDA <span class="cart-badge" id="cart-badge">0</span></a></li>
+              <li><a href="#contact">REGISTRO</a></li>
+              <li><a href="#indicadores-api">COTIZADOR</a></li>
+              <li><a href="#diagramas">DIAGRAMAS</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Banner -->
+      <div id="myCarousel" class="carousel slide" data-ride="carousel" style="margin-top: 50px">
+        <ol class="carousel-indicators">
+          <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
+          <li data-target="#myCarousel" data-slide-to="1"></li>
+          <li data-target="#myCarousel" data-slide-to="2"></li>
+        </ol>
+        <div class="carousel-inner">
+          <div class="item active">
+            <img src="img/motor1.jpg" alt="Motor restaurado en taller" style="width: 100%; height: 400px; object-fit: cover" />
+            <div class="carousel-caption">
+              <h3>Garage Pro Restauraciones</h3>
+              <p>Pasión por los motores clásicos en Punta Arenas.</p>
+            </div>
+          </div>
+          <div class="item">
+            <img src="img/motor2.jpg" alt="Motor V8 cromado" style="width: 100%; height: 400px; object-fit: cover" />
+            <div class="carousel-caption">
+              <h3>Motores con Historia</h3>
+              <p>Cada pieza rectificada y cromada a mano, con precisión de taller.</p>
+            </div>
+          </div>
+          <div class="item">
+            <img src="img/carroceria.jpg" alt="Carrocería personalizada" style="width: 100%; height: 400px; object-fit: cover" />
+            <div class="carousel-caption">
+              <h3>Carrocería y Pintura Personalizada</h3>
+              <p>Acabados a medida que devuelven el brillo original a cada auto.</p>
+            </div>
+          </div>
+        </div>
+        <a class="left carousel-control" href="#myCarousel" data-slide="prev">
+          <span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>
+        </a>
+        <a class="right carousel-control" href="#myCarousel" data-slide="next">
+          <span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span>
+        </a>
+      </div>
+
+      <!-- Quiénes Somos -->
+      <div id="nosotros" class="container text-center reveal" style="padding: 60px 0">
+        <h3>QUIÉNES SOMOS</h3>
+        <div class="row">
+          <div class="col-sm-6">
+            <h4>Misión</h4>
+            <p>Restaurar la historia automotriz de Magallanes con estándares de excelencia.</p>
+          </div>
+          <div class="col-sm-6">
+            <h4>Visión</h4>
+            <p>Liderar el mercado de restauración en el sur de Chile para el año 2027.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Simulador de Compras -->
+      <div id="ventas" class="bg-1 reveal" style="padding: 60px 0">
+        <div class="container">
+          <h3 class="text-center">SIMULADOR DE COMPRAS</h3>
+          <div class="row" style="color: #333; margin-top: 30px">
+            <div class="col-md-6">
+              <div class="thumbnail" style="padding: 20px">
+                <h4>Configurar Servicio / Repuesto</h4>
+                <label>Producto:</label>
+                <select class="form-control" id="producto-select">
+                  <option value="65000">Amortiguador Reforzado - $65.000</option>
+                  <option value="250000">Pintura de Capó - $250.000</option>
+                  <option value="950000">Motor Rectificado - $950.000</option>
+                </select>
+                <br />
+                <label>Método de Envío:</label><br />
+                <input type="radio" name="entrega" id="envio-0" value="0" checked /> Retiro en Taller ($0)<br />
+                <input type="radio" name="entrega" id="envio-12000" value="12000" /> Despacho Magallanes ($12.000)
+                <br /><br />
+                <label>Extras:</label><br />
+                <input type="checkbox" id="seguro-check" /> Seguro de transporte (+$5.000)<br />
+                <input type="checkbox" id="urgencia-check" /> Entrega prioritaria (+$20.000)
+                <br /><br />
+                <button class="btn btn-block btn-danger" id="btn-agregar">Agregar al Carrito</button>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="thumbnail" style="padding: 20px; min-height: 335px">
+                <h4>Resumen de Cotización</h4>
+                <ul class="list-group" id="carrito-list">
+                  <!-- items del carrito se renderizan aquí -->
+                </ul>
+                <hr />
+                <h4>Total: <span id="total-monto">$0</span></h4>
+                <button class="btn btn-success btn-block btn-lg" id="btn-pagar">Ir al Pago</button>
+                <button class="btn btn-link btn-block" id="btn-vaciar" style="color: #777">Vaciar carrito</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CRUD Registro de Clientes -->
+      <div id="contact" class="container reveal" style="padding: 60px 0">
+        <h3 class="text-center">REGISTRO DE CLIENTES Y SOLICITUDES</h3>
+        <div class="row" style="margin-top: 30px">
+          <div class="col-md-5">
+            <div class="thumbnail" style="padding: 20px">
+              <h4 id="form-cliente-title">Nuevo Registro</h4>
+              <form id="form-cliente">
+                <div class="form-group">
+                  <label>RUT:</label>
+                  <input class="form-control" id="cliente-rut" placeholder="12345678-K" type="text" required />
+                </div>
+                <div class="form-group">
+                  <label>Nombre Completo:</label>
+                  <input class="form-control" id="cliente-nombre" placeholder="Juan Pérez" type="text" required />
+                </div>
+                <div class="form-group">
+                  <label>Email:</label>
+                  <input class="form-control" id="cliente-email" placeholder="juan@correo.com" type="email" required />
+                </div>
+                <div class="form-group">
+                  <label>Fecha de Nacimiento:</label>
+                  <input class="form-control" id="cliente-fecha-nac" type="date" required />
+                </div>
+                <div class="form-group">
+                  <label>¿Qué auto quieres restaurar? (Clave de seguimiento secreta):</label>
+                  <input class="form-control" id="cliente-comentario" placeholder="Ej: Mustang 1967" type="text" required />
+                </div>
+                <button class="btn btn-danger btn-block" type="submit" id="btn-submit-cliente">Registrar Cliente</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="col-md-7">
+            <div class="thumbnail" style="padding: 20px; min-height: 425px">
+              <h4>Clientes en el Sistema</h4>
+              <table class="table table-striped table-hover">
+                <thead>
+                  <tr>
+                    <th>RUT</th>
+                    <th>Nombre</th>
+                    <th>Edad</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="tabla-clientes-body">
+                  <!-- filas de clientes se renderizan aquí -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- API Indicadores -->
+      <div id="indicadores-api" class="bg-1 reveal" style="padding: 60px 0">
+        <div class="container">
+          <h3 class="text-center">COTIZADOR DE IMPORTACIONES Y DIVISAS</h3>
+          <p class="text-center text-muted">
+            Valores en tiempo real desde la API de mindicador.cl
+            <span id="estado-offline"></span>
+          </p>
+          <div class="row text-center" style="color: #333; margin-top: 30px">
+            <div class="col-sm-4">
+              <div class="well"><h4>UF</h4><p id="valor-uf">$0</p></div>
+            </div>
+            <div class="col-sm-4">
+              <div class="well"><h4>EURO</h4><p id="valor-euro">$0</p></div>
+            </div>
+            <div class="col-sm-4">
+              <div class="well"><h4>UTM</h4><p id="valor-utm">$0</p></div>
+            </div>
+          </div>
+
+          <div class="row" style="color: #333">
+            <div class="col-md-6 col-md-offset-3">
+              <div class="thumbnail" style="padding: 20px">
+                <h4>Calculadora de Presupuestos Extranjeros</h4>
+                <div class="form-group">
+                  <label>Monto a convertir:</label>
+                  <input type="number" class="form-control" id="monto-api" value="100" min="0" step="any" />
+                </div>
+                <div class="form-group">
+                  <label>Moneda origen:</label>
+                  <select class="form-control" id="moneda-api">
+                    <option value="uf">UF (Seguros técnicos)</option>
+                    <option value="euro">Euro (Repuestos)</option>
+                    <option value="utm">UTM (Tasas legales)</option>
+                  </select>
+                </div>
+                <button class="btn btn-danger btn-block" id="btn-calcular">Calcular a CLP</button>
+                <hr />
+                <h4 class="text-center">
+                  Resultado: <span id="resultado-clp" style="color: #e74c3c; font-weight: bold">$0 CLP</span>
+                </h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Diagramas -->
+      <div id="diagramas" class="reveal" style="padding: 60px 0; background: #ffffff">
+        <div class="container text-center">
+          <h3 style="color: #333; letter-spacing: 3px">ESPECIFICACIONES DEL SISTEMA</h3>
+          <br />
+          <div class="row">
+            <div class="col-md-6">
+              <div class="thumbnail" style="padding: 15px">
+                <h4>Diagrama de Clases: Carrito y Ventas</h4>
+                <a href="img/diagrama-carrito.png" target="_blank" rel="noreferrer">
+                  <img src="img/diagrama-carrito.png" class="img-responsive" alt="Diagrama" style="margin: 0 auto; max-height: 300px" />
+                </a>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="thumbnail" style="padding: 15px">
+                <h4>Diagrama de Clases: Clientes y API</h4>
+                <a href="img/diagrama-clientes.png" target="_blank" rel="noreferrer">
+                  <img src="img/diagrama-clientes.png" class="img-responsive" alt="Diagrama" style="margin: 0 auto; max-height: 300px" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="text-center" style="padding: 40px; background: #2d2d30; color: white">
+        <p><strong>Garage Pro - Punta Arenas</strong></p>
+        <p>© 2026 Todos los derechos reservados</p>
+      </footer>
+    </div>
+
+    <!-- Notificaciones tipo toast (reemplazan los alert() nativos) -->
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+    <!-- Modal de confirmación reutilizable (reemplaza los confirm() nativos) -->
+    <div class="modal fade" id="confirmModal" tabindex="-1" role="dialog" aria-labelledby="confirmModalLabel">
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar"><span aria-hidden="true">&times;</span></button>
+            <h4 class="modal-title" id="confirmModalLabel">Confirmar acción</h4>
+          </div>
+          <div class="modal-body" id="confirmModalBody">¿Estás seguro?</div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+            <button type="button" class="btn btn-danger" id="confirmModalBtn">Confirmar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Botón flotante "volver arriba" -->
+    <button id="btn-back-top" class="btn-top" aria-label="Volver arriba" title="Volver arriba">&uarr;</button>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
